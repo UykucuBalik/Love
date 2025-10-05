@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Özel Sayfa</title>
+<style>
+body { margin:0; font-family:Arial, sans-serif; background:#ffe6f0; display:flex; justify-content:center; align-items:center; height:100vh; flex-direction:column; text-align:center; color:#ff3366;}
+.hidden { display:none;}
+input[type="password"] { padding:10px; font-size:16px; border-radius:5px; border:1px solid #ff99bb; margin-bottom:10px;}
+button { padding:10px 20px; font-size:16px; border:none; border-radius:5px; background:#ff6699; color:white; cursor:pointer; margin:5px;}
+button:hover { background:#ff3366;}
+.note { background:#fff0f5; padding:15px; margin:10px; border-radius:10px; box-shadow:0 0 10px rgba(255,51,102,0.3); max-width:600px; text-align:justify;}
+.container { display:flex; justify-content:space-between; align-items:center; width:100%; max-width:900px; margin-top:20px;}
+.side { width:40%; min-height:200px; border:1px dashed #ff99bb; display:flex; justify-content:center; align-items:center;}
+.middle { width:20%; text-align:center;}
+/* Kalp animasyonu */
+#lovePage {
+  background: linear-gradient(to bottom, #ff99cc, #ff66aa);
+  position: relative;
+  overflow: hidden;
+}
+.heart {
+  position: absolute;
+  width: 20px; height: 20px;
+  background: red;
+  transform: rotate(45deg);
+  animation: float 5s linear infinite;
+}
+.heart:before, .heart:after {
+  content: "";
+  position: absolute;
+  width: 20px; height: 20px;
+  background: red;
+  border-radius: 50%;
+}
+.heart:before { top:-10px; left:0; }
+.heart:after { left:10px; top:0; }
+@keyframes float {
+  0% { transform: translateY(0) rotate(45deg); opacity:1; }
+  100% { transform: translateY(-500px) rotate(45deg); opacity:0; }
+}
+#loveText {
+  position:absolute; top:50%; left:50%; transform:translate(-50%, -50%);
+  font-size:48px; font-weight:bold; color:white; text-shadow:2px 2px 8px #ff3366;
+}
+</style>
+</head>
+<body>
+
+<!-- 1. Sayfa: Şifre -->
+<div id="login">
+  <h2>Özel Sayfa</h2>
+  <input type="password" id="pass" placeholder="Şifreyi gir">
+  <br>
+  <button onclick="checkPass()">Giriş</button>
+</div>
+
+<!-- 2. Sayfa: Duygusal yazı -->
+<div id="page1" class="hidden">
+  <div class="note">
+Bazen kelimeler, duygularımızın derinliğini tam olarak anlatamaz. Ama ben yine de denemek istedim… Bu siteyi, seni düşündüğüm her anın bir yansıması olarak hazırladım. Her sayfası, her küçük detay, sana olan hislerimi anlatmak için. Belki geçmişte hatalar yaptık, belki birbirimizi anlamakta zorlandık. Ama şunu bilmeni istiyorum ki, seninle geçirdiğim zamanlar benim için her zaman çok değerliydi. Gülüşün, sesin, küçük tavırların… Hepsi aklımda ve kalbimde. Bu sayfayı ziyaret ettiğinde sadece geçmişi hatırlamak değil, aynı zamanda belki yeni bir başlangıcın ilk adımı olmasını da umut ediyorum. Kim bilir, belki burada, sayfaların arasında, yeniden birbirimizi buluruz. Sadece şunu bilmeni istiyorum: Burada, tüm samimiyetimle ve en içten duygularımla, sana olan hislerimi paylaştım. Ve umarım bunu okurken, yüzünde küçük bir gülümseme oluşur. Çünkü senin mutluluğun, her zaman benim için önemliydi… ve hâlâ öyle.
+  </div>
+  <button onclick="showPage('page2')">İleri ➡️</button>
+</div>
+
+<!-- 3. Sayfa: Görsel + Wplace yazısı -->
+<div id="page2" class="hidden">
+  <div class="note">
+    <img src="https://via.placeholder.com/500x300.png?text=Buraya+Görsel+Ekleyin" width="100%"><br><br>
+Burası Wplace Dünya Haritası. Üstüne resim çiziyorsun, bizi yapay zekayla yan yana koyup çizdim. Eğer görmek istersen (TL X: 1182, TL Y: 780, PX X: 292, PX Y: 925) koordinatı burası.
+  </div>
+  <button onclick="showPage('page3')">İleri ➡️</button>
+</div>
+
+<!-- 4. Sayfa: Soru -->
+<div id="page3" class="hidden">
+  <div class="note">
+    <p><b>Beni Seviyor musun?</b></p>
+    <button onclick="showPage('lovePage')">Evet ❤️</button><br>
+    <button id="noBtn">Hayır 💔</button>
+  </div>
+</div>
+
+<!-- 5. Sayfa: I LOVE YOU SO MUCH -->
+<div id="lovePage" class="hidden">
+  <div id="loveText">I LOVE YOU SO MUCH</div>
+</div>
+
+<script>
+const pass = "ecolove";
+function checkPass(){
+  const input = document.getElementById('pass').value;
+  if(input === pass){
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('page1').classList.remove('hidden');
+  } else {
+    alert("Yanlış şifre 😢");
+  }
+}
+
+function showPage(id){
+  // tüm sayfaları gizle
+  document.getElementById('page1').classList.add('hidden');
+  document.getElementById('page2').classList.add('hidden');
+  document.getElementById('page3').classList.add('hidden');
+  document.getElementById('lovePage').classList.add('hidden');
+  // seçilen sayfayı göster
+  document.getElementById(id).classList.remove('hidden');
+}
+
+// Hayır butonu kaçsın
+const noBtn = document.getElementById('noBtn');
+noBtn.addEventListener('mouseover', () => {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  noBtn.style.position = 'absolute';
+  noBtn.style.left = x + 'px';
+  noBtn.style.top = y + 'px';
+});
+
+// Kalp animasyonu
+function createHeart(){
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.style.left = Math.random()*window.innerWidth + 'px';
+  heart.style.top = window.innerHeight + 'px';
+  heart.style.width = 20 + Math.random()*30 + 'px';
+  heart.style.height = 20 + Math.random()*30 + 'px';
+  document.body.appendChild(heart);
+  setTimeout(()=>{ heart.remove(); },5000);
+}
+
+setInterval(() => {
+  if(document.getElementById('lovePage').classList.contains('hidden')===false){
+    createHeart();
+  }
+}, 300);
+</script>
+
+</body>
+</html>
